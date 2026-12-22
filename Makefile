@@ -20,10 +20,12 @@ all: bclod \
      boost \
      bucks \
      clod \
+     close \
      ctor \
      dilu \
      dist \
      elcut \
+     eseries \
      floyd \
      gainmargin \
      hae4guys \
@@ -61,6 +63,10 @@ clod: clod.c
 	$(CC) $(CFLAGS) -o $@ $^ $(M)
 	$(STRIP) $@
 
+close: close.c close.h
+	$(CC) $(CFLAGS) -o $@ $^ $(M)
+	$(STRIP) $@
+
 ctor: ctor.c
 	$(CC) $(CFLAGS) -o $@ $^
 	$(STRIP) $@
@@ -75,6 +81,10 @@ dist: dist.c
 
 elcut: elcut.c
 	$(CC) $(CFLAGS) -o $@ $^
+	$(STRIP) $@
+
+eseries: eseries.c
+	$(CC) $(CFLAGS) -o $@ $^ $(M)
 	$(STRIP) $@
 
 floyd: floyd.c
@@ -182,10 +192,12 @@ distclean: clean
 	$(RM) boost
 	$(RM) bucks
 	$(RM) clod
+	$(RM) close
 	$(RM) ctor
 	$(RM) dilu
 	$(RM) dist
 	$(RM) elcut
+	$(RM) eseries
 	$(RM) floyd
 #	$(RM) formvar
 	$(RM) gainmargin

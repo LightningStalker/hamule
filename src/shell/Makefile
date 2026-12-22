@@ -13,6 +13,8 @@ PATHENV    := $(shell echo $$PATH)
 PATH       := $(WATCOM)/binl:$(PATHENV)
 ENV        := WATCOM=$(WATCOM) INCLUDE=$(INCLUDE) PATH=$(PATH)
 
+VBCC       := ~/src/vbcc6502/vbcc6502_linux/vbcc
+
 LDLIBS  := -lm
 EXEFILE := -fe=
 
@@ -75,6 +77,13 @@ $(TARGETDIR)$(TARGET_EXE): OUTPUT_OPTION :=
 $(TARGETDIR)$(TARGET_EXE): $(OBJECTS)
 	$(RM) $@
 	$(CC) $(CFLAGS) $^ $(EXEFILE)$@
+
+vbcc: ENV    := VBCC=$(VBCC) PATH=$(VBCC)/bin:$(PATHENV)
+vbcc: CC     := $(ENV) vc
+vbcc: CFLAGS := +apple2r -O=65535 -size -ieee
+vbcc: LDLIBS := -lmieee
+vbcc: $(OBJECTS)
+	$(CC) $(CFLAGS) -o $(TARGET) $^ $(LDLIBS)
 
 bclod.o      : bclod.c bclod.h define.h
 boost.o      : boost.c boost.h define.h
