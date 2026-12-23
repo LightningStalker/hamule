@@ -9,9 +9,9 @@
 #include <stdio.h>
 #include <stddef.h>
 
-#define ESER    E24
 #define EVAL    24
 #define ESUPER  24
+#define ESER    E24
 #define INCSTEP ESUPER / EVAL
 
 // Source - https://stackoverflow.com/a/46958350
@@ -25,10 +25,14 @@
 int
 main(int argc, char *argv[])
 {
-    int i;
-    float curr = 0, prev = ESER[0], exp, fig, tol;
+    int    i;
+    float  curr = 0,
+           prev,
+           exp,
+           fig,
+           tol;
     double goal;
-    char *end = NULL;
+    char  *end = NULL;
 
     if(argc > 1)
     {
@@ -51,16 +55,15 @@ main(int argc, char *argv[])
         exit(EXIT_FAILURE);
     }
 
-    ESER[0] = ESER[LEN(ESER) - INCSTEP - 1] / 10;
     exp  = floor(log10(goal));          // sci notation exponent
     goal = pow(10, exp * -1) * goal;    // 0 < goal < 10
+    prev = ESER[INCSTEP * (EVAL - 1)] / 10; // start is highest val / 10
     for(i = 0; i < LEN(ESER); i += INCSTEP)
     {
         //printf("%g\n", ESER[i]);
         if(goal - ESER[i] <= 0) break;
         prev = ESER[i];
     }
-    i    = (i > LEN(ESER) - 1) ? LEN(ESER) - 1 : i;
     curr = pow(10, exp) * ESER[i];
     goal = pow(10, exp) * goal;
     prev = pow(10, exp) * prev;
@@ -71,7 +74,7 @@ main(int argc, char *argv[])
     printf("%g < (%.12g) < %g --> %g ",
         prev, goal, curr, fig);
 
-    tol = fabs(goal - fig) / fig * 100;
+    tol = fabs(goal - fig) / goal * 100;
     if(tol < 0.0001)
     {
         printf("exact match\n");
